@@ -23,7 +23,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 int a = 0;
-int i = 0x1000;
+int num = 0;
+//int i = 0x1000;
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -124,39 +125,28 @@ Error_Handler();
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-  HAL_GPIO_WritePin(GPIOI, i, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(GPIOI, i*2, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(GPIOI, i*4, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(GPIOI, i*8, GPIO_PIN_SET);
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  if (a==0){
-		  for (; i <= 0x8000;i=i*2){
-			  if(a!=0)break;
-			  HAL_GPIO_WritePin(GPIOI, i, GPIO_PIN_RESET);
-			  HAL_Delay(500);
+	  if (num==0){
+		  for (int i=0x1000; i <= 0x8000;i=i*2){
 			  HAL_GPIO_WritePin(GPIOI, i, GPIO_PIN_SET);
-			  HAL_Delay(500);
 		  }
-		  if (i>0x8000)i=0x1000;
 	  }
 	  else{
-		  for (; i >= 0x1000;i=i/2){
-			  if(a==0)break;
-			  HAL_GPIO_WritePin(GPIOI, i, GPIO_PIN_RESET);
-			  HAL_Delay(500);
-			  HAL_GPIO_WritePin(GPIOI, i, GPIO_PIN_SET);
-			  HAL_Delay(500);
+		  for (int i=0x1000; i <= 0x8000;i=i*2){
+			  HAL_GPIO_WritePin(GPIOI, i, GPIO_PIN_RESET);//вкл
 		  }
-		  if (i<0x1000)i=0x8000;
+		  HAL_Delay(num);
+
+		  for (int i=0x1000; i <= 0x8000;i=i*2){
+			  HAL_GPIO_WritePin(GPIOI, i, GPIO_PIN_SET);//выкл
+		  }
+		  HAL_Delay(10-num);
 	  }
-
-
-
 
     /* USER CODE END WHILE */
 
