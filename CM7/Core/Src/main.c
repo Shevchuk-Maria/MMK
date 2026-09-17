@@ -22,7 +22,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-int a;
+int a = 0;
+int i = 0x1000;
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -68,7 +69,11 @@ static void MX_GPIO_Init(void);
 int main(void)
 {
   /* USER CODE BEGIN 1 */
-
+	/*void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
+	  if (GPIO_Pin == GPIO_PIN_13) {
+	          a^=1;
+	      }
+	}*/
   /* USER CODE END 1 */
 /* USER CODE BEGIN Boot_Mode_Sequence_0 */
   int32_t timeout;
@@ -119,49 +124,37 @@ Error_Handler();
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-
+  HAL_GPIO_WritePin(GPIOI, i, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOI, i*2, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOI, i*4, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOI, i*8, GPIO_PIN_SET);
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  if (HAL_GPIO_ReadPin(PC_13_GPIO_Port, PC_13_Pin)==GPIO_PIN_RESET){
-		  HAL_GPIO_WritePin(GPIOI, GREEN_LED_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, GREEN_LED_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, LED_13_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, LED_13_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, LED_14_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, LED_14_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, LED_15_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, LED_15_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
+	  if (a==0){
+		  for (; i <= 0x8000;i=i*2){
+			  if(a!=0)break;
+			  HAL_GPIO_WritePin(GPIOI, i, GPIO_PIN_RESET);
+			  HAL_Delay(500);
+			  HAL_GPIO_WritePin(GPIOI, i, GPIO_PIN_SET);
+			  HAL_Delay(500);
+		  }
+		  if (i>0x8000)i=0x1000;
 	  }
 	  else{
-		  HAL_GPIO_WritePin(GPIOI, LED_15_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, LED_15_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, LED_14_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, LED_14_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, LED_13_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, LED_13_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, GREEN_LED_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GPIOI, GREEN_LED_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
+		  for (; i >= 0x1000;i=i/2){
+			  if(a==0)break;
+			  HAL_GPIO_WritePin(GPIOI, i, GPIO_PIN_RESET);
+			  HAL_Delay(500);
+			  HAL_GPIO_WritePin(GPIOI, i, GPIO_PIN_SET);
+			  HAL_Delay(500);
+		  }
+		  if (i<0x1000)i=0x8000;
 	  }
+
 
 
 
@@ -243,20 +236,24 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOH_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOI, GREEN_LED_Pin|LED_13_Pin|LED_14_Pin|LED_15_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOI, LED_12_Pin|LED_13_Pin|LED_14_Pin|LED_15_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin : PC_13_Pin */
   GPIO_InitStruct.Pin = PC_13_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(PC_13_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : GREEN_LED_Pin LED_13_Pin LED_14_Pin LED_15_Pin */
-  GPIO_InitStruct.Pin = GREEN_LED_Pin|LED_13_Pin|LED_14_Pin|LED_15_Pin;
+  /*Configure GPIO pins : LED_12_Pin LED_13_Pin LED_14_Pin LED_15_Pin */
+  GPIO_InitStruct.Pin = LED_12_Pin|LED_13_Pin|LED_14_Pin|LED_15_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOI, &GPIO_InitStruct);
+
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
 
 }
 
