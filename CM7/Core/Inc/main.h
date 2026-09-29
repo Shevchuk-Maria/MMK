@@ -29,6 +29,15 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "stm32h7xx_hal.h"
+#include "stm32h7xx_ll_system.h"
+#include "stm32h7xx_ll_gpio.h"
+#include "stm32h7xx_ll_exti.h"
+#include "stm32h7xx_ll_bus.h"
+#include "stm32h7xx_ll_cortex.h"
+#include "stm32h7xx_ll_rcc.h"
+#include "stm32h7xx_ll_utils.h"
+#include "stm32h7xx_ll_pwr.h"
+#include "stm32h7xx_ll_dma.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -37,6 +46,13 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
+typedef struct
+{
+	uint8_t Pins;
+	uint16_t Pulse;
+	uint16_t Pause;
+	uint8_t Number;
+}Pin_PulseTypeDef;
 
 /* USER CODE END ET */
 
@@ -58,16 +74,14 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define PC_13_Pin GPIO_PIN_13
-#define PC_13_GPIO_Port GPIOC
-#define PC_13_EXTI_IRQn EXTI15_10_IRQn
-#define LED_12_Pin GPIO_PIN_12
+#define LED_12_Pin LL_GPIO_PIN_12
 #define LED_12_GPIO_Port GPIOI
-#define LED_13_Pin GPIO_PIN_13
-#define LED_13_GPIO_Port GPIOI
-#define LED_14_Pin GPIO_PIN_14
+#define LED_14_Pin LL_GPIO_PIN_14
 #define LED_14_GPIO_Port GPIOI
-#define LED_15_Pin GPIO_PIN_15
+
+#define LED_13_Pin LL_GPIO_PIN_13
+#define LED_13_GPIO_Port GPIOI
+#define LED_15_Pin LL_GPIO_PIN_15
 #define LED_15_GPIO_Port GPIOI
 /* USER CODE BEGIN Private defines */
 
