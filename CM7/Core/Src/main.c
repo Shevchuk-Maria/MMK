@@ -25,6 +25,9 @@
 int a = 0;
 int num = 0;
 int b = 0x1000;
+
+int me = 7;
+
 //int i = 0x1000;
 /* USER CODE END Includes */
 
