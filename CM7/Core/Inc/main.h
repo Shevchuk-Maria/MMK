@@ -37,6 +37,14 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
+typedef struct
+{
+	GPIO_TypeDef *port;
+	uint16_t number;
+	uint16_t tim;
+	uint8_t line;
+	uint8_t N;
+}Pin_SwitchTypeDef;
 
 /* USER CODE END ET */
 
@@ -58,17 +66,14 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define PC_13_Pin GPIO_PIN_13
-#define PC_13_GPIO_Port GPIOC
-#define PC_13_EXTI_IRQn EXTI15_10_IRQn
-#define LED_12_Pin GPIO_PIN_12
-#define LED_12_GPIO_Port GPIOI
-#define LED_13_Pin GPIO_PIN_13
-#define LED_13_GPIO_Port GPIOI
-#define LED_14_Pin GPIO_PIN_14
-#define LED_14_GPIO_Port GPIOI
-#define LED_15_Pin GPIO_PIN_15
-#define LED_15_GPIO_Port GPIOI
+#define PI12_Pin GPIO_PIN_12
+#define PI12_GPIO_Port GPIOI
+#define PI13_Pin GPIO_PIN_13
+#define PI13_GPIO_Port GPIOI
+#define PI14_Pin GPIO_PIN_14
+#define PI14_GPIO_Port GPIOI
+#define PI15_Pin GPIO_PIN_15
+#define PI15_GPIO_Port GPIOI
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */
