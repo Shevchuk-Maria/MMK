@@ -23,6 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 int a = 0;
+int hello;
 //int i = 0x1000;
 /* USER CODE END Includes */
 
